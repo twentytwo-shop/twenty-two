@@ -73,7 +73,33 @@
 
     nav a:hover { color: var(--text-main); }
 
-    .header-actions { display: flex; align-items: center; gap: 20px; }
+    .header-actions { display: flex; align-items: center; gap: 15px; }
+
+    .lang-switch {
+      display: flex;
+      gap: 4px;
+      background: #18181c;
+      padding: 3px 6px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-burgundy);
+      color: #ffffff;
+    }
 
     .cart-btn {
       position: relative;
@@ -227,17 +253,18 @@
     }
 
     .product-price {
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 15px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .old-price {
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
       text-decoration: line-through;
     }
@@ -473,31 +500,35 @@
 </head>
 <body>
 
-  <div class="top-bar">
+  <div class="top-bar" data-key="topBar">
     🔥 Знижка 10% + Безкоштовна доставка для перших 10 замовлень по Україні та ЄС!
   </div>
 
   <header>
     <a href="#" class="logo">twenty <span>two</span></a>
     <nav>
-      <a href="#catalog">Колекція</a>
-      <a href="#contacts">Контакти</a>
+      <a href="#catalog" data-key="navCollection">Колекція</a>
+      <a href="#contacts" data-key="navContacts">Контакти</a>
     </nav>
     <div class="header-actions">
+      <div class="lang-switch">
+        <button class="lang-btn" onclick="setLanguage('ua')">UA</button>
+        <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+      </div>
       <button class="cart-btn" onclick="openCart()">
-        🛒 Кошик <span class="cart-count" id="cartCount">0</span>
+        🛒 <span data-key="btnCart">Кошик</span> <span class="cart-count" id="cartCount">0</span>
       </button>
     </div>
   </header>
 
   <section class="hero">
-    <div class="stock-badge">Лімітована колекція: залишилось 26 шт.</div>
-    <h1>душа у кожній деталі одягу</h1>
-    <p>Філософський концепт, втілений у високоякісному текстилі. Обмежений тираж з акцентною окантовкою.</p>
+    <div class="stock-badge" data-key="heroBadge">Лімітована колекція: залишилось 26 шт.</div>
+    <h1 data-key="heroTitle">душа у кожній деталі одягу</h1>
+    <p data-key="heroSub">Філософський концепт, втілений у високоякісному текстилі. Обмежений тираж з акцентною окантовкою.</p>
   </section>
 
   <section class="catalog" id="catalog">
-    <h2 class="section-title">Ексклюзивний Дроп</h2>
+    <h2 class="section-title" data-key="sectionTitle">Ексклюзивний Дроп</h2>
     <div class="products-grid">
 
       <!-- White T-Shirt -->
@@ -514,17 +545,17 @@
         <div class="product-info">
           <h3 class="product-title">White "Health & Wisdom"</h3>
           <div class="product-price">
-            <span>935 ₴</span>
-            <span class="old-price">1100 ₴</span>
-            <span class="badge-sale">-15%</span>
+            <span>990 ₴ / €20</span>
+            <span class="old-price">1100 ₴ / €22</span>
+            <span class="badge-sale">-10%</span>
           </div>
           <ul class="product-specs">
-            <li><strong>Склад:</strong> 95% бавовна, 5% еластан</li>
-            <li><strong>Догляд:</strong> прання при 30°C, принт не прасувати</li>
-            <li><strong>В наявності:</strong> S (2 шт), M (9 шт), L (2 шт)</li>
+            <li><strong data-key="specCompLabel">Склад:</strong> <span data-key="specCompValue">95% бавовна, 5% еластан</span></li>
+            <li><strong data-key="specCareLabel">Догляд:</strong> <span data-key="specCareValue">прання при 30°C, принт не прасувати</span></li>
+            <li><strong data-key="specStockLabel">В наявності:</strong> S (2 шт), M (9 шт), L (2 шт)</li>
           </ul>
-          <button type="button" class="size-chart-link" onclick="openModal('sizeChartModal')">📏 Таблиця розмірів</button>
-          <button class="btn-buy" onclick="openBuyModal('white')">Замовити</button>
+          <button type="button" class="size-chart-link" onclick="openModal('sizeChartModal')" data-key="btnSizeChart">📏 Таблиця розмірів</button>
+          <button class="btn-buy" onclick="openBuyModal('white')" data-key="btnOrder">Замовити</button>
         </div>
       </div>
 
@@ -542,17 +573,17 @@
         <div class="product-info">
           <h3 class="product-title">Black "Health & Wisdom"</h3>
           <div class="product-price">
-            <span>935 ₴</span>
-            <span class="old-price">1100 ₴</span>
-            <span class="badge-sale">-15%</span>
+            <span>990 ₴ / €20</span>
+            <span class="old-price">1100 ₴ / €22</span>
+            <span class="badge-sale">-10%</span>
           </div>
           <ul class="product-specs">
-            <li><strong>Склад:</strong> 95% бавовна, 5% еластан</li>
-            <li><strong>Догляд:</strong> прання при 30°C, принт не прасувати</li>
-            <li><strong>В наявності:</strong> S (1 шт), M (9 шт), L (3 шт)</li>
+            <li><strong data-key="specCompLabel">Склад:</strong> <span data-key="specCompValue">95% бавовна, 5% еластан</span></li>
+            <li><strong data-key="specCareLabel">Догляд:</strong> <span data-key="specCareValue">прання при 30°C, принт не прасувати</span></li>
+            <li><strong data-key="specStockLabel">В наявності:</strong> S (1 шт), M (9 шт), L (3 шт)</li>
           </ul>
-          <button type="button" class="size-chart-link" onclick="openModal('sizeChartModal')">📏 Таблиця розмірів</button>
-          <button class="btn-buy" onclick="openBuyModal('black')">Замовити</button>
+          <button type="button" class="size-chart-link" onclick="openModal('sizeChartModal')" data-key="btnSizeChart">📏 Таблиця розмірів</button>
+          <button class="btn-buy" onclick="openBuyModal('black')" data-key="btnOrder">Замовити</button>
         </div>
       </div>
 
@@ -563,26 +594,26 @@
     <div class="contacts-container">
       <div class="contact-card">
         <h3>twenty two support</h3>
-        <p style="color: var(--text-muted); margin-bottom: 15px;">З усіх питань щодо замовлень, розмірів чи співпраці звертайтесь напряму:</p>
+        <p style="color: var(--text-muted); margin-bottom: 15px;" data-key="contactSub">З усіх питань щодо замовлень, розмірів чи співпраці звертайтесь напряму:</p>
         <div class="contact-item">
-          📞 <strong>Україна:</strong> <a href="tel:+380508643568">+380 50 864 35 68</a>
+          📞 <strong data-key="contUA">Україна:</strong> <a href="tel:+380508643568">+380 50 864 35 68</a>
         </div>
         <div class="contact-item">
-          🇪🇺 <strong>ЄС:</strong> <a href="tel:+4591856943">+45 91 85 69 43</a>
+          🇪🇺 <strong data-key="contEU">ЄС:</strong> <a href="tel:+4591856943">+45 91 85 69 43</a>
         </div>
         <div class="contact-item">
           💬 <strong>Telegram:</strong> <a href="https://t.me/SHOP22UANDEA" target="_blank">@SHOP22UANDEA</a>
         </div>
-        <div class="contact-item">
+        <div class="contact-item" data-key="contShip">
           📍 Україна & Європа (Міжнародна доставка)
         </div>
       </div>
       <div class="contact-card">
-        <h3>Оплата та Доставка</h3>
-        <div class="contact-item">💳 Оплата за реквізитами після підтвердження замовлення</div>
-        <div class="contact-item">📦 Доставка Новою Поштою по Україні (1-2 дні)</div>
-        <div class="contact-item">🌍 Міжнародна доставка по країнах ЄС (3-7 днів)</div>
-        <div class="contact-item">⏱ Відправка протягом 24 годин</div>
+        <h3 data-key="payTitle">Оплата та Доставка</h3>
+        <div class="contact-item" data-key="pay1">💳 Оплата за реквізитами після підтвердження замовлення</div>
+        <div class="contact-item" data-key="pay2">📦 Доставка Новою Поштою по Україні (1-2 дні)</div>
+        <div class="contact-item" data-key="pay3">🌍 Міжнародна доставка по країнах ЄС (3-7 днів)</div>
+        <div class="contact-item" data-key="pay4">⏱ Відправка протягом 24 годин</div>
       </div>
     </div>
   </section>
@@ -592,56 +623,56 @@
     <div class="modal-content">
       <span class="close-modal" onclick="closeModal('buyModal')">&times;</span>
       <h3 id="modalTitle">Оформлення замовлення</h3>
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;" id="modalPrice">Сума: 935 ₴</p>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;" id="modalPrice">Сума: 990 ₴ / €20</p>
       
       <div style="margin-top: 15px;">
-        <label style="font-size: 0.85rem; color: var(--text-muted);">Оберіть розмір:</label>
+        <label style="font-size: 0.85rem; color: var(--text-muted);" data-key="modalSelectSize">Оберіть розмір:</label>
         <div class="size-selector" id="sizeSelector"></div>
       </div>
 
       <div style="margin-top: 15px;">
-        <label style="font-size: 0.85rem; color: var(--text-muted);">Напрямок доставки:</label>
+        <label style="font-size: 0.85rem; color: var(--text-muted);" data-key="modalSelectDelivery">Напрямок доставки:</label>
         <div class="delivery-options">
-          <button type="button" class="delivery-btn active" id="btnDeliveryUA" onclick="setDelivery('UA')">🇺🇦 По Україні (Нова Пошта)</button>
-          <button type="button" class="delivery-btn" id="btnDeliveryEU" onclick="setDelivery('EU')">🇪🇺 Доставка в ЄС</button>
+          <button type="button" class="delivery-btn active" id="btnDeliveryUA" onclick="setDelivery('UA')" data-key="btnDelUA">🇺🇦 По Україні (Нова Пошта)</button>
+          <button type="button" class="delivery-btn" id="btnDeliveryEU" onclick="setDelivery('EU')" data-key="btnDelEU">🇪🇺 Доставка в ЄС</button>
         </div>
       </div>
 
       <form id="paymentForm" onsubmit="handlePayment(event)">
         <div class="form-group">
-          <label>Ім'я та Прізвище</label>
-          <input type="text" id="custName" required placeholder="Тарас Шевченко">
+          <label data-key="labelName">Ім'я та Прізвище</label>
+          <input type="text" id="custName" required placeholder="John Doe">
         </div>
         <div class="form-group">
-          <label>Телефон (Viber / Telegram)</label>
-          <input type="tel" id="custPhone" required placeholder="+380XXXXXXXXX або +45XXXXXXXX">
+          <label data-key="labelPhone">Телефон (Viber / Telegram / WhatsApp)</label>
+          <input type="tel" id="custPhone" required placeholder="+380... / +49... / @username">
         </div>
 
         <div id="fieldsUA">
           <div class="form-group">
-            <label>Місто та № відділення / поштомату Нової Пошти</label>
+            <label data-key="labelUAAddress">Місто та № відділення / поштомату Нової Пошти</label>
             <input type="text" id="custAddressUA" placeholder="Київ, Відділення №1">
           </div>
         </div>
 
         <div id="fieldsEU" style="display: none;">
           <div class="form-group">
-            <label>Країна ЄС</label>
-            <input type="text" id="custCountryEU" placeholder="Польща, Німеччина, Іспанія...">
+            <label data-key="labelEUCountry">Країна ЄС</label>
+            <input type="text" id="custCountryEU" placeholder="Germany, Poland, Spain...">
           </div>
           <div style="display: flex; gap: 10px;">
             <div class="form-group" style="flex:1;">
-              <label>Місто та Поштовий індекс</label>
-              <input type="text" id="custCityEU" placeholder="Варшава, 00-001">
+              <label data-key="labelEUCity">Місто та Поштовий індекс</label>
+              <input type="text" id="custCityEU" placeholder="Berlin, 10115">
             </div>
           </div>
           <div class="form-group">
-            <label>Повна адреса (Вулиця, будинок, квартира)</label>
-            <input type="text" id="custAddressEU" placeholder="ul. Marszałkowska 10/2">
+            <label data-key="labelEUAddress">Повна адреса (Вулиця, будинок, квартира)</label>
+            <input type="text" id="custAddressEU" placeholder="Alexanderstraße 12/4">
           </div>
         </div>
 
-        <button type="submit" class="btn-buy" style="margin-top: 15px;">Підтвердити замовлення (935 ₴)</button>
+        <button type="submit" class="btn-buy" id="btnSubmitOrder" style="margin-top: 15px;" data-key="btnConfirmOrder">Підтвердити замовлення (990 ₴ / €20)</button>
       </form>
     </div>
   </div>
@@ -650,16 +681,16 @@
   <div class="modal" id="sizeChartModal">
     <div class="modal-content">
       <span class="close-modal" onclick="closeModal('sizeChartModal')">&times;</span>
-      <h3>Розмірна сітка (оверсайз крій)</h3>
-      <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Заміри вказані в сантиметрах</p>
+      <h3 data-key="modalSizeTitle">Розмірна сітка (оверсайз крій)</h3>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;" data-key="modalSizeSub">Заміри вказані в сантиметрах</p>
       
       <table class="size-table">
         <thead>
           <tr>
-            <th>Розмір</th>
-            <th>Ширина (A)</th>
-            <th>Довжина (B)</th>
-            <th>Рукав (C)</th>
+            <th data-key="thSize">Розмір</th>
+            <th data-key="thWidth">Ширина (A)</th>
+            <th data-key="thLength">Довжина (B)</th>
+            <th data-key="thSleeve">Рукав (C)</th>
           </tr>
         </thead>
         <tbody>
@@ -684,7 +715,7 @@
         </tbody>
       </table>
 
-      <button class="btn-buy" style="margin-top: 20px;" onclick="closeModal('sizeChartModal')">Зрозуміло</button>
+      <button class="btn-buy" style="margin-top: 20px;" onclick="closeModal('sizeChartModal')" data-key="btnUnderstand">Зрозуміло</button>
     </div>
   </div>
 
@@ -692,18 +723,18 @@
   <div class="modal" id="supportModal">
     <div class="modal-content">
       <span class="close-modal" onclick="closeModal('supportModal')">&times;</span>
-      <h3>Онлайн Підтримка</h3>
-      <p style="color: var(--text-muted); margin-bottom: 15px;">Напишіть своє питання, і ми відповімо в Telegram або за допомогою дзвінка.</p>
+      <h3 data-key="suppTitle">Онлайн Підтримка</h3>
+      <p style="color: var(--text-muted); margin-bottom: 15px;" data-key="suppSub">Напишіть своє питання, і ми відповімо в Telegram або за допомогою дзвінка.</p>
       <form onsubmit="handleSupportSubmit(event)">
         <div class="form-group">
-          <label>Контактний телефон або Telegram</label>
+          <label data-key="suppContactLabel">Контактний телефон або Telegram</label>
           <input type="text" id="suppContact" required placeholder="@SHOP22UANDEA або +380...">
         </div>
         <div class="form-group">
-          <label>Ваше запитання</label>
+          <label data-key="suppMsgLabel">Ваше запитання</label>
           <textarea id="suppMsg" required style="width:100%; background:#0f0f11; border:1px solid var(--border-color); color:#fff; padding:10px; border-radius:4px; height:80px;"></textarea>
         </div>
-        <button type="submit" class="btn-buy">Надіслати</button>
+        <button type="submit" class="btn-buy" data-key="btnSend">Надіслати</button>
       </form>
     </div>
   </div>
@@ -717,23 +748,145 @@
   <button class="support-btn" onclick="openModal('supportModal')">💬</button>
 
   <footer>
-    <p>&copy; 2026 twenty two. Всі права захищені.</p>
+    <p data-key="footerRights">&copy; 2026 twenty two. Всі права захищені.</p>
   </footer>
 
   <script>
-    // ==========================================
-    // ВСТАВЬ СЮДА ПУБЛИЧНЫЙ КЛЮЧ ОТ WEB3FORMS:
     const WEB3FORMS_KEY = '30794f5d-d06e-45ab-8145-df15a2b4fc01';
-    // ==========================================
 
     const inventory = {
-      white: { name: 'White "Health & Wisdom"', price: 935, stock: { S: 2, M: 9, L: 2 } },
-      black: { name: 'Black "Health & Wisdom"', price: 935, stock: { S: 1, M: 9, L: 3 } }
+      white: { name: 'White "Health & Wisdom"', priceUah: 935, priceEur: 27, stock: { S: 2, M: 9, L: 2 } },
+      black: { name: 'Black "Health & Wisdom"', priceUah: 935, priceEur: 27, stock: { S: 1, M: 9, L: 3 } }
     };
 
     let selectedProduct = null;
     let selectedSize = null;
     let deliveryType = 'UA';
+    let currentLang = 'ua';
+
+    const translations = {
+      ua: {
+        topBar: "🔥 Знижка 10% + Безкоштовна доставка для перших 10 замовлень по Україні та ЄС!",
+        navCollection: "Колекція",
+        navContacts: "Контакти",
+        btnCart: "Кошик",
+        heroBadge: "Лімітована колекція: залишилось 26 шт.",
+        heroTitle: "душа у кожній деталі одягу",
+        heroSub: "Філософський концепт, втілений у високоякісному текстилі. Обмежений тираж з акцентною окантовкою.",
+        sectionTitle: "Ексклюзивний Дроп",
+        specCompLabel: "Склад:",
+        specCompValue: "95% бавовна, 5% еластан",
+        specCareLabel: "Догляд:",
+        specCareValue: "прання при 30°C, принт не прасувати",
+        btnSizeChart: "📏 Таблиця розмірів",
+        btnOrder: "Замовити",
+        contactSub: "З усіх питань щодо замовлень, розмірів чи співпраці звертайтесь напряму:",
+        contUA: "Україна:",
+        contEU: "ЄС:",
+        contShip: "📍 Україна & Європа (Міжнародна доставка)",
+        payTitle: "Оплата та Доставка",
+        pay1: "💳 Оплата за реквізитами після підтвердження замовлення",
+        pay2: "📦 Доставка Новою Поштою по Україні (1-2 дні)",
+        pay3: "🌍 Міжнародна доставка по країнах ЄС (3-7 днів)",
+        pay4: "⏱ Відправка протягом 24 годин",
+        modalSelectSize: "Оберіть розмір:",
+        modalSelectDelivery: "Напрямок доставки:",
+        btnDelUA: "🇺🇦 По Україні (Нова Пошта)",
+        btnDelEU: "🇪🇺 Доставка в ЄС",
+        labelName: "Ім'я та Прізвище",
+        labelPhone: "Телефон (Viber / Telegram / WhatsApp)",
+        labelUAAddress: "Місто та № відділення / поштомату Нової Пошти",
+        labelEUCountry: "Країна ЄС",
+        labelEUCity: "Місто та Поштовий індекс",
+        labelEUAddress: "Повна адреса (Вулиця, будинок, квартира)",
+        btnConfirmOrder: "Підтвердити замовлення",
+        modalSizeTitle: "Розмірна сітка (оверсайз крій)",
+        modalSizeSub: "Заміри вказані в сантиметрах",
+        thSize: "Розмір",
+        thWidth: "Ширина (A)",
+        thLength: "Довжина (B)",
+        thSleeve: "Рукав (C)",
+        btnUnderstand: "Зрозуміло",
+        suppTitle: "Онлайн Підтримка",
+        suppSub: "Напишіть своє питання, і ми відповімо в Telegram або за допомогою дзвінка.",
+        suppContactLabel: "Контактний телефон або Telegram",
+        suppMsgLabel: "Ваше запитання",
+        btnSend: "Надіслати",
+        footerRights: "© 2026 twenty two. Всі права захищені."
+      },
+      en: {
+        topBar: "🔥 15% OFF + Free Worldwide Shipping for the first 10 orders across Ukraine & EU!",
+        navCollection: "Collection",
+        navContacts: "Contacts",
+        btnCart: "Cart",
+        heroBadge: "Limited Edition Drop: Only 26 units remaining",
+        heroTitle: "soul in every detail of clothing",
+        heroSub: "Philosophical concept embodied in premium textile. Limited run with signature details.",
+        sectionTitle: "Exclusive Drop",
+        specCompLabel: "Fabric:",
+        specCompValue: "95% cotton, 5% elastane",
+        specCareLabel: "Care:",
+        specCareValue: "wash at 30°C, do not iron print",
+        btnSizeChart: "📏 Size Guide",
+        btnOrder: "Place Order",
+        contactSub: "For all inquiries regarding orders, sizes, or collaboration contact us directly:",
+        contUA: "Ukraine:",
+        contEU: "EU:",
+        contShip: "📍 Ukraine & Europe (Worldwide Shipping)",
+        payTitle: "Payment & Shipping",
+        pay1: "💳 Payment via direct details upon order confirmation",
+        pay2: "📦 Nova Poshta express delivery across Ukraine (1-2 days)",
+        pay3: "🌍 International tracked shipping across EU (3-7 days)",
+        pay4: "⏱ Dispatch within 24 hours",
+        modalSelectSize: "Select Size:",
+        modalSelectDelivery: "Shipping Region:",
+        btnDelUA: "🇺🇦 Ukraine (Nova Poshta)",
+        btnDelEU: "🇪🇺 International EU Shipping",
+        labelName: "Full Name",
+        labelPhone: "Phone (Viber / Telegram / WhatsApp)",
+        labelUAAddress: "City & Nova Poshta Branch Number",
+        labelEUCountry: "EU Country",
+        labelEUCity: "City & Postal Code",
+        labelEUAddress: "Full Street Address (Street, House/Apt)",
+        btnConfirmOrder: "Confirm Order",
+        modalSizeTitle: "Size Guide (Oversize fit)",
+        modalSizeSub: "Measurements in centimeters",
+        thSize: "Size",
+        thWidth: "Width (A)",
+        thLength: "Length (B)",
+        thSleeve: "Sleeve (C)",
+        btnUnderstand: "Got it",
+        suppTitle: "Online Support",
+        suppSub: "Leave your question and our team will get back to you via Telegram or Call.",
+        suppContactLabel: "Phone number or Telegram",
+        suppMsgLabel: "Your Question",
+        btnSend: "Submit",
+        footerRights: "© 2026 twenty two. All rights reserved."
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerText = translations[lang][key];
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.querySelector(`.lang-btn[onclick="setLanguage('${lang}')"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      localStorage.setItem('prefLang', lang);
+
+      if (selectedProduct) {
+        const modalPrice = document.getElementById('modalPrice');
+        if (modalPrice) modalPrice.innerText = (lang === 'en') ? `Total: €${selectedProduct.priceEur}` : `Сума до сплати: ${selectedProduct.priceUah} ₴ / €${selectedProduct.priceEur}`;
+        const btnSubmit = document.getElementById('btnSubmitOrder');
+        if (btnSubmit) btnSubmit.innerText = (lang === 'en') ? `Confirm Order (€${selectedProduct.priceEur})` : `Підтвердити замовлення (${selectedProduct.priceUah} ₴ / €${selectedProduct.priceEur})`;
+      }
+    }
 
     function switchImage(targetImgId, newSrc, thumbElement) {
       const targetImg = document.getElementById(targetImgId);
@@ -768,7 +921,9 @@
     function openBuyModal(productKey) {
       selectedProduct = inventory[productKey];
       document.getElementById('modalTitle').innerText = selectedProduct.name;
-      document.getElementById('modalPrice').innerText = `Сума до сплати: ${selectedProduct.price} ₴`;
+      
+      const priceText = (currentLang === 'en') ? `Total: €${selectedProduct.priceEur}` : `Сума до сплати: ${selectedProduct.priceUah} ₴ / €${selectedProduct.priceEur}`;
+      document.getElementById('modalPrice').innerText = priceText;
       
       const sizeContainer = document.getElementById('sizeSelector');
       sizeContainer.innerHTML = '';
@@ -778,7 +933,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'size-btn';
-        btn.innerHTML = `<strong>${size}</strong><span class="stock-count">${count} шт.</span>`;
+        btn.innerHTML = `<strong>${size}</strong><span class="stock-count">${count} pcs</span>`;
         
         if (count > 0) {
           if (!firstAvailable) firstAvailable = size;
@@ -795,6 +950,9 @@
       }
 
       setDelivery('UA');
+      const btnSubmit = document.getElementById('btnSubmitOrder');
+      if (btnSubmit) btnSubmit.innerText = (currentLang === 'en') ? `Confirm Order (€${selectedProduct.priceEur})` : `Підтвердити замовлення (${selectedProduct.priceUah} ₴ / €${selectedProduct.priceEur})`;
+
       openModal('buyModal');
     }
 
@@ -823,15 +981,8 @@
 
       const nameRegex = /^[A-Za-zА-Яа-яЁёІіЇїЄєҐґ'’\s-]{2,}\s+[A-Za-zА-Яа-яЁёІіЇїЄєҐґ'’\s-]{2,}$/;
       if (!nameRegex.test(name)) {
-        alert("Будь ласка, вкажіть коректне Ім'я та Прізвище (наприклад: Тарас Шевченко)");
+        alert(currentLang === 'en' ? "Please provide a valid Full Name (e.g. John Doe)" : "Будь ласка, вкажіть коректне Ім'я та Прізвище (наприклад: Тарас Шевченко)");
         nameInput.focus();
-        return;
-      }
-
-      const cleanPhone = phone.replace(/\D/g, '');
-      if (cleanPhone.length < 9 || cleanPhone.length > 15) {
-        alert("Будь ласка, введіть коректний номер телефону (наприклад: +380501234567)");
-        phoneInput.focus();
         return;
       }
 
@@ -841,7 +992,7 @@
         const addressUA = addressUAInput.value.trim();
 
         if (addressUA.length < 5) {
-          alert("Будь ласка, вкажіть місто та номер відділення Нової Пошти");
+          alert(currentLang === 'en' ? "Please specify your city and Nova Poshta branch" : "Будь ласка, вкажіть місто та номер відділення Нової Пошти");
           addressUAInput.focus();
           return;
         }
@@ -852,33 +1003,33 @@
         const street = document.getElementById('custAddressEU').value.trim();
 
         if (country.length < 2 || city.length < 2 || street.length < 5) {
-          alert("Будь ласка, заповніть усі поля адреси для доставки в ЄС");
+          alert(currentLang === 'en' ? "Please fill in all address fields for EU delivery" : "Будь ласка, заповніть усі поля адреси для доставки в ЄС");
           return;
         }
         addressDetails = `🇪🇺 ЄС: ${country}, ${city}, ${street}`;
       }
 
-      const messageText = `🛍 ЗАМОВЛЕННЯ: ${selectedProduct.name}\n` +
-                          `📏 Розмір: ${selectedSize}\n` +
-                          `💰 Сума: ${selectedProduct.price} ₴\n\n` +
-                          `👤 Клієнт: ${name}\n` +
-                          `📞 Телефон: ${phone}\n` +
-                          `📍 Адреса: ${addressDetails}`;
+      const messageText = `🛍 ORDER: ${selectedProduct.name}\n` +
+                          `📏 Size: ${selectedSize}\n` +
+                          `💰 Amount: ${selectedProduct.priceUah} ₴ (€${selectedProduct.priceEur})\n\n` +
+                          `👤 Customer: ${name}\n` +
+                          `📞 Contact: ${phone}\n` +
+                          `📍 Address: ${addressDetails}`;
 
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `🛍 Нове замовлення (${selectedProduct.name})`,
+          subject: `🛍 New Order (${selectedProduct.name})`,
           message: messageText
         })
       }).then(() => {
-        alert('Дякуємо! Ваше замовлення прийнято. Найближчим часом ми зв\'яжемося з Вами для підтвердження.');
+        alert(currentLang === 'en' ? 'Thank you! Your order has been placed. We will contact you shortly.' : 'Дякуємо! Ваше замовлення прийнято. Найближчим часом ми зв\'яжемося з Вами для підтвердження.');
         closeModal('buyModal');
         document.getElementById('paymentForm').reset();
       }).catch(() => {
-        alert('Дякуємо! Замовлення прийнято.');
+        alert(currentLang === 'en' ? 'Order received!' : 'Дякуємо! Замовлення прийнято.');
         closeModal('buyModal');
       });
     }
@@ -893,21 +1044,34 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `❓ Нове питання в підтримку`,
-          message: `👤 Контакт: ${contact}\n💬 Запитання: ${msg}`
+          subject: `❓ New Support Question`,
+          message: `👤 Contact: ${contact}\n💬 Question: ${msg}`
         })
       }).then(() => {
-        alert('Дякуємо! Ваше запитання надіслано менеджеру.');
+        alert(currentLang === 'en' ? 'Thank you! Your message has been sent.' : 'Дякуємо! Ваше запитання надіслано менеджеру.');
         closeModal('supportModal');
       }).catch(() => {
-        alert('Надіслано!');
+        alert(currentLang === 'en' ? 'Sent!' : 'Надіслано!');
         closeModal('supportModal');
       });
     }
 
     function openCart() {
-      alert("Ваш кошик порожній. Оберіть футболку в каталозі для швидкого оформлення!");
+      alert(currentLang === 'en' ? "Your cart is empty. Pick a t-shirt from the drop!" : "Ваш кошик порожній. Оберіть футболку в каталозі для швидкого оформлення!");
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('prefLang');
+      const userLang = navigator.language || navigator.userLanguage;
+      
+      if (savedLang) {
+        setLanguage(savedLang);
+      } else if (userLang.includes('uk') || userLang.includes('ru')) {
+        setLanguage('ua');
+      } else {
+        setLanguage('en');
+      }
+    });
   </script>
 </body>
 </html>
