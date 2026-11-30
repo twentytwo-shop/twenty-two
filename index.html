@@ -152,6 +152,50 @@
       margin-bottom: 20px;
     }
 
+    /* Блок "Почему выбирают нас" */
+    .features-section {
+      max-width: 1100px;
+      margin: 20px auto 40px;
+      padding: 0 20px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-burgundy-light);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .feature-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
     .catalog {
       max-width: 1100px;
       margin: 0 auto;
@@ -427,6 +471,39 @@
       background-color: rgba(128, 0, 32, 0.2);
     }
 
+    /* Селектор количества */
+    .qty-selector {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      background: #0f0f11;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 4px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--accent-burgundy);
+    }
+
+    .qty-val {
+      font-size: 1.1rem;
+      font-weight: 700;
+      min-width: 20px;
+      text-align: center;
+    }
+
     .delivery-options {
       display: flex;
       gap: 10px;
@@ -508,6 +585,7 @@
     <a href="#" class="logo">twenty <span>two</span></a>
     <nav>
       <a href="#catalog" data-key="navCollection">Колекція</a>
+      <a href="#why-us" data-key="navWhyUs">Переваги</a>
       <a href="#contacts" data-key="navContacts">Контакти</a>
     </nav>
     <div class="header-actions">
@@ -525,6 +603,33 @@
     <div class="stock-badge" data-key="heroBadge">Лімітована колекція: залишилось 26 шт.</div>
     <h1 data-key="heroTitle">душа у кожній деталі одягу</h1>
     <p data-key="heroSub">Філософський концепт, втілений у високоякісному текстилі. Обмежений тираж з акцентною окантовкою.</p>
+  </section>
+
+  <!-- Секция Почему мы -->
+  <section class="features-section" id="why-us">
+    <h2 class="section-title" data-key="whyUsTitle">Чому саме twenty two</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🧵</span>
+        <h4 data-key="f1Title">Плотність 240g/m²</h4>
+        <p data-key="f1Desc">Плотна преміальна бавовна (95%), що ідеально тримає форму після сотні прань.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">✂️</span>
+        <h4 data-key="f2Title">Оверсайз Крій</h4>
+        <p data-key="f2Desc">Продумані пропорції плечей та довжини для максимального комфорту та стильного силуету.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔥</span>
+        <h4 data-key="f3Title">Тираж 26 шт.</h4>
+        <p data-key="f3Desc">Ексклюзивний обмежений дроп. Жодного мас-маркету чи повторних відшивів.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌍</span>
+        <h4 data-key="f4Title">Доставка UA & EU</h4>
+        <p data-key="f4Desc">Швидка відправка Новою Поштою по Україні та міжнародними службами по ЄС.</p>
+      </div>
+    </div>
   </section>
 
   <section class="catalog" id="catalog">
@@ -630,6 +735,16 @@
         <div class="size-selector" id="sizeSelector"></div>
       </div>
 
+      <!-- Количество -->
+      <div style="margin-top: 15px;">
+        <label style="font-size: 0.85rem; color: var(--text-muted);" data-key="modalSelectQty">Кількість:</label>
+        <div class="qty-selector">
+          <button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
+          <span class="qty-val" id="qtyVal">1</span>
+          <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
       <div style="margin-top: 15px;">
         <label style="font-size: 0.85rem; color: var(--text-muted);" data-key="modalSelectDelivery">Напрямок доставки:</label>
         <div class="delivery-options">
@@ -645,7 +760,7 @@
         </div>
         <div class="form-group">
           <label data-key="labelPhone">Телефон (Viber / Telegram / WhatsApp)</label>
-          <input type="tel" id="custPhone" required placeholder="+380... / +49... / @username">
+          <input type="text" id="custPhone" required placeholder="+380... / +49... / @username">
         </div>
 
         <div id="fieldsUA">
@@ -755,12 +870,13 @@
     const WEB3FORMS_KEY = '30794f5d-d06e-45ab-8145-df15a2b4fc01';
 
     const inventory = {
-      white: { name: 'White "Health & Wisdom"', priceUah: 935, priceEur: 27, stock: { S: 2, M: 9, L: 2 } },
-      black: { name: 'Black "Health & Wisdom"', priceUah: 935, priceEur: 27, stock: { S: 1, M: 9, L: 3 } }
+      white: { name: 'White "Health & Wisdom"', priceUah: 990, priceEur: 20, stock: { S: 2, M: 9, L: 2 } },
+      black: { name: 'Black "Health & Wisdom"', priceUah: 990, priceEur: 20, stock: { S: 1, M: 9, L: 3 } }
     };
 
     let selectedProduct = null;
     let selectedSize = null;
+    let orderQty = 1;
     let deliveryType = 'UA';
     let currentLang = 'ua';
 
@@ -768,11 +884,21 @@
       ua: {
         topBar: "🔥 Знижка 10% + Безкоштовна доставка для перших 10 замовлень по Україні та ЄС!",
         navCollection: "Колекція",
+        navWhyUs: "Переваги",
         navContacts: "Контакти",
         btnCart: "Кошик",
         heroBadge: "Лімітована колекція: залишилось 26 шт.",
         heroTitle: "душа у кожній деталі одягу",
         heroSub: "Філософський концепт, втілений у високоякісному текстилі. Обмежений тираж з акцентною окантовкою.",
+        whyUsTitle: "Чому саме twenty two",
+        f1Title: "Плотність 240g/m²",
+        f1Desc: "Плотна преміальна бавовна (95%), що ідеально тримає форму після сотні прань.",
+        f2Title: "Оверсайз Крій",
+        f2Desc: "Продумані пропорції плечей та довжини для максимального комфорту та стильного силуету.",
+        f3Title: "Тираж 26 шт.",
+        f3Desc: "Ексклюзивний обмежений дроп. Жодного мас-маркету чи повторних відшивів.",
+        f4Title: "Доставка UA & EU",
+        f4Desc: "Швидка відправка Новою Поштою по Україні та міжнародними службами по ЄС.",
         sectionTitle: "Ексклюзивний Дроп",
         specCompLabel: "Склад:",
         specCompValue: "95% бавовна, 5% еластан",
@@ -790,6 +916,7 @@
         pay3: "🌍 Міжнародна доставка по країнах ЄС (3-7 днів)",
         pay4: "⏱ Відправка протягом 24 годин",
         modalSelectSize: "Оберіть розмір:",
+        modalSelectQty: "Кількість:",
         modalSelectDelivery: "Напрямок доставки:",
         btnDelUA: "🇺🇦 По Україні (Нова Пошта)",
         btnDelEU: "🇪🇺 Доставка в ЄС",
@@ -817,11 +944,21 @@
       en: {
         topBar: "🔥 10% OFF + Free Worldwide Shipping for the first 10 orders across Ukraine & EU!",
         navCollection: "Collection",
+        navWhyUs: "Why Us",
         navContacts: "Contacts",
         btnCart: "Cart",
         heroBadge: "Limited Edition Drop: Only 26 units remaining",
         heroTitle: "soul in every detail of clothing",
         heroSub: "Philosophical concept embodied in premium textile. Limited run with signature details.",
+        whyUsTitle: "Why Choose twenty two",
+        f1Title: "240 GSM Heavyweight Cotton",
+        f1Desc: "Dense premium cotton (95%) that holds its structure perfectly after dozens of washes.",
+        f2Title: "Oversized Fit",
+        f2Desc: "Tailored shoulder and length proportions for maximum comfort and a clean silhouette.",
+        f3Title: "Limited Drop (26 Pcs)",
+        f3Desc: "Exclusive collection. No mass production, no restocks.",
+        f4Title: "UA & EU Express Shipping",
+        f4Desc: "Fast dispatch via Nova Poshta in Ukraine and tracked postal services across EU.",
         sectionTitle: "Exclusive Drop",
         specCompLabel: "Fabric:",
         specCompValue: "95% cotton, 5% elastane",
@@ -839,6 +976,7 @@
         pay3: "🌍 International tracked shipping across EU (3-7 days)",
         pay4: "⏱ Dispatch within 24 hours",
         modalSelectSize: "Select Size:",
+        modalSelectQty: "Quantity:",
         modalSelectDelivery: "Shipping Region:",
         btnDelUA: "🇺🇦 Ukraine (Nova Poshta)",
         btnDelEU: "🇪🇺 International EU Shipping",
@@ -865,6 +1003,21 @@
       }
     };
 
+    function updatePriceDisplay() {
+      if (!selectedProduct) return;
+      const totalUah = selectedProduct.priceUah * orderQty;
+      const totalEur = selectedProduct.priceEur * orderQty;
+
+      const modalPrice = document.getElementById('modalPrice');
+      if (modalPrice) {
+        modalPrice.innerText = (currentLang === 'en') ? `Total: €${totalEur}` : `Сума до сплати: ${totalUah} ₴ / €${totalEur}`;
+      }
+      const btnSubmit = document.getElementById('btnSubmitOrder');
+      if (btnSubmit) {
+        btnSubmit.innerText = (currentLang === 'en') ? `Confirm Order (€${totalEur})` : `Підтвердити замовлення (${totalUah} ₴ / €${totalEur})`;
+      }
+    }
+
     function setLanguage(lang) {
       currentLang = lang;
       document.querySelectorAll('[data-key]').forEach(el => {
@@ -879,13 +1032,7 @@
       if (activeBtn) activeBtn.classList.add('active');
 
       localStorage.setItem('prefLang', lang);
-
-      if (selectedProduct) {
-        const modalPrice = document.getElementById('modalPrice');
-        if (modalPrice) modalPrice.innerText = (lang === 'en') ? `Total: €${selectedProduct.priceEur}` : `Сума до сплати: ${selectedProduct.priceUah} ₴ / €${selectedProduct.priceEur}`;
-        const btnSubmit = document.getElementById('btnSubmitOrder');
-        if (btnSubmit) btnSubmit.innerText = (lang === 'en') ? `Confirm Order (€${selectedProduct.priceEur})` : `Підтвердити замовлення (${selectedProduct.priceUah} ₴ / €${selectedProduct.priceEur})`;
-      }
+      updatePriceDisplay();
     }
 
     function switchImage(targetImgId, newSrc, thumbElement) {
@@ -918,12 +1065,19 @@
       document.getElementById('custAddressEU').required = (type === 'EU');
     }
 
+    function changeQty(delta) {
+      if (!selectedProduct || !selectedSize) return;
+      const maxAvailable = selectedProduct.stock[selectedSize] || 1;
+      orderQty = Math.max(1, Math.min(maxAvailable, orderQty + delta));
+      document.getElementById('qtyVal').innerText = orderQty;
+      updatePriceDisplay();
+    }
+
     function openBuyModal(productKey) {
       selectedProduct = inventory[productKey];
+      orderQty = 1;
+      document.getElementById('qtyVal').innerText = orderQty;
       document.getElementById('modalTitle').innerText = selectedProduct.name;
-      
-      const priceText = (currentLang === 'en') ? `Total: €${selectedProduct.priceEur}` : `Сума до сплати: ${selectedProduct.priceUah} ₴ / €${selectedProduct.priceEur}`;
-      document.getElementById('modalPrice').innerText = priceText;
       
       const sizeContainer = document.getElementById('sizeSelector');
       sizeContainer.innerHTML = '';
@@ -950,9 +1104,7 @@
       }
 
       setDelivery('UA');
-      const btnSubmit = document.getElementById('btnSubmitOrder');
-      if (btnSubmit) btnSubmit.innerText = (currentLang === 'en') ? `Confirm Order (€${selectedProduct.priceEur})` : `Підтвердити замовлення (${selectedProduct.priceUah} ₴ / €${selectedProduct.priceEur})`;
-
+      updatePriceDisplay();
       openModal('buyModal');
     }
 
@@ -960,6 +1112,12 @@
       selectedSize = size;
       document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
       element.classList.add('active');
+      const maxAvailable = selectedProduct.stock[selectedSize] || 1;
+      if (orderQty > maxAvailable) {
+        orderQty = maxAvailable;
+        document.getElementById('qtyVal').innerText = orderQty;
+      }
+      updatePriceDisplay();
     }
 
     function openModal(id) {
@@ -968,6 +1126,12 @@
 
     function closeModal(id) {
       document.getElementById(id).style.display = 'none';
+    }
+
+    // ВАЛИДАЦИЯ И ЗАЩИТА ОТ СПАМА
+    function validateSpam(str) {
+      const gibberishRegex = /(.)\1{3,}|asdf|qwerty|12345|zxcv|фывв|йцукен/i;
+      return !gibberishRegex.test(str);
     }
 
     function handlePayment(e) {
@@ -979,10 +1143,26 @@
       const name = nameInput.value.trim();
       const phone = phoneInput.value.trim();
 
-      const nameRegex = /^[A-Za-zА-Яа-яЁёІіЇїЄєҐґ'’\s-]{2,}\s+[A-Za-zА-Яа-яЁёІіЇїЄєҐґ'’\s-]{2,}$/;
-      if (!nameRegex.test(name)) {
-        alert(currentLang === 'en' ? "Please provide a valid Full Name (e.g. John Doe)" : "Будь ласка, вкажіть коректне Ім'я та Прізвище (наприклад: Тарас Шевченко)");
+      // Защита от бреда в имени
+      const words = name.split(/\s+/);
+      const nameRegex = /^[A-Za-zА-Яа-яЁёІіЇїЄєҐґ'’\s-]{2,}$/;
+      
+      if (words.length < 2 || !nameRegex.test(name) || !validateSpam(name)) {
+        alert(currentLang === 'en' 
+          ? "Please enter a valid Full Name (at least 2 real words, e.g. John Doe)" 
+          : "Будь ласка, вкажіть реальне Ім'я та Прізвище (не менше 2 слів, наприклад: Тарас Шевченко)");
         nameInput.focus();
+        return;
+      }
+
+      // Валидация контактов
+      const isTelegram = phone.startsWith('@') && phone.length > 3;
+      const cleanPhone = phone.replace(/\D/g, '');
+      if (!isTelegram && (cleanPhone.length < 8 || cleanPhone.length > 15 || !validateSpam(phone))) {
+        alert(currentLang === 'en' 
+          ? "Please enter a valid phone number or @username" 
+          : "Будь ласка, введіть реальний номер телефону або Telegram username (@name)");
+        phoneInput.focus();
         return;
       }
 
@@ -991,8 +1171,8 @@
         const addressUAInput = document.getElementById('custAddressUA');
         const addressUA = addressUAInput.value.trim();
 
-        if (addressUA.length < 5) {
-          alert(currentLang === 'en' ? "Please specify your city and Nova Poshta branch" : "Будь ласка, вкажіть місто та номер відділення Нової Пошти");
+        if (addressUA.length < 5 || !validateSpam(addressUA)) {
+          alert(currentLang === 'en' ? "Please specify your city and Nova Poshta branch" : "Будь ласка, вкажіть реальне місто та номер відділення Нової Пошти");
           addressUAInput.focus();
           return;
         }
@@ -1002,16 +1182,20 @@
         const city = document.getElementById('custCityEU').value.trim();
         const street = document.getElementById('custAddressEU').value.trim();
 
-        if (country.length < 2 || city.length < 2 || street.length < 5) {
-          alert(currentLang === 'en' ? "Please fill in all address fields for EU delivery" : "Будь ласка, заповніть усі поля адреси для доставки в ЄС");
+        if (country.length < 2 || city.length < 2 || street.length < 5 || !validateSpam(country + city + street)) {
+          alert(currentLang === 'en' ? "Please fill in valid address details for EU shipping" : "Будь ласка, вкажіть коректну адресу для доставки в ЄС");
           return;
         }
         addressDetails = `🇪🇺 ЄС: ${country}, ${city}, ${street}`;
       }
 
+      const totalUah = selectedProduct.priceUah * orderQty;
+      const totalEur = selectedProduct.priceEur * orderQty;
+
       const messageText = `🛍 ORDER: ${selectedProduct.name}\n` +
                           `📏 Size: ${selectedSize}\n` +
-                          `💰 Amount: ${selectedProduct.priceUah} ₴ (€${selectedProduct.priceEur})\n\n` +
+                          `🔢 Quantity: ${orderQty} pcs\n` +
+                          `💰 Total: ${totalUah} ₴ (€${totalEur})\n\n` +
                           `👤 Customer: ${name}\n` +
                           `📞 Contact: ${phone}\n` +
                           `📍 Address: ${addressDetails}`;
@@ -1021,7 +1205,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `🛍 New Order (${selectedProduct.name})`,
+          subject: `🛍 New Order (${selectedProduct.name}) - ${orderQty} pcs`,
           message: messageText
         })
       }).then(() => {
@@ -1036,8 +1220,13 @@
 
     function handleSupportSubmit(e) {
       e.preventDefault();
-      const contact = document.getElementById('suppContact').value;
-      const msg = document.getElementById('suppMsg').value;
+      const contact = document.getElementById('suppContact').value.trim();
+      const msg = document.getElementById('suppMsg').value.trim();
+
+      if (msg.length < 5 || !validateSpam(msg) || !validateSpam(contact)) {
+        alert(currentLang === 'en' ? 'Please enter a valid question.' : 'Будь ласка, введіть реальне запитання.');
+        return;
+      }
 
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
